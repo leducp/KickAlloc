@@ -1,0 +1,15 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+
+Name: kickalloc
+Description: O(1) non-fragmenting fixed-size pool allocator (RT robotics)
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lkickalloc
+Libs.private: -lpthread
+# The stats macro changes FixedPool's layout (ODR): consumers MUST compile with
+# the same value the installed archive was built with.
+Cflags: -I${includedir} -DKICKALLOC_ENABLE_STATS=@KICKALLOC_PC_STATS@
+# Transparent global new/delete override is opt-in: add -lkickalloc_override
+# -lkickalloc_global.
